@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+  DIY Projects with ESP32 | Achraf Abdi
+</title>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #020617, #0f172a, #1e3a8a);
+  color: white;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("DIY.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+}
+
+header > * {
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-size: 4rem;
+  margin-bottom: 18px;
+}
+
+header p {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #dbeafe;
+  font-size: 1.25rem;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 30px;
+  background: #2563eb;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+main {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+.project-card {
+  background: white;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(37, 99, 235, 0.16);
+}
+
+.project-image {
+  position: relative;
+  height: 320px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+  padding: 18px;
+}
+
+.featured-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+}
+
+.project-content {
+  padding: 34px;
+}
+
+.project-content h2 {
+  color: #0f172a;
+  margin-bottom: 18px;
+  font-size: 2rem;
+}
+
+.project-content p {
+  color: #475569;
+  margin-bottom: 18px;
+  font-size: 1.08rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.tag {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.placeholder-box {
+  height: 320px;
+  background: linear-gradient(135deg, #f8fafc, #eef4ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-icon {
+  width: 140px;
+  height: 140px;
+  border: 4px solid #94a3b8;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.card-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.88);
+  padding: 34px;
+  overflow-y: auto;
+}
+
+.card-popup.open {
+  display: block;
+}
+
+.popup-content {
+  max-width: 1500px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+}
+
+.popup-header {
+  position: relative;
+  background: linear-gradient(135deg, #020617, #0f172a, #1e3a8a);
+  color: white;
+  padding: 44px 34px;
+  text-align: center;
+}
+
+.popup-header h2 {
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+.popup-header p {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #dbeafe;
+  font-size: 1.15rem;
+}
+
+.close-popup {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  color: #0f172a;
+  font-size: 2rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.popup-body {
+  padding: 38px;
+}
+
+.popup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 34px;
+  align-items: start;
+}
+
+.popup-image-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.popup-image-box img {
+  width: 100%;
+  height: 700px;
+  object-fit: contain;
+  display: block;
+  background: white;
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.i2c-popup-image {
+  width: 100%;
+  height: auto;
+  max-height: 850px;
+  object-fit: contain;
+  display: block;
+  background: white;
+  border-radius: 18px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 30px;
+}
+
+.popup-image-box h3 {
+  margin-top: 16px;
+  color: #0f172a;
+  font-size: 1.25rem;
+}
+
+.popup-image-box p {
+  margin-top: 6px;
+  color: #475569;
+}
+
+.popup-text {
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 22px;
+  padding: 28px;
+}
+
+.popup-text h3 {
+  color: #0f172a;
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+}
+
+.popup-text p {
+  color: #475569;
+  margin-bottom: 16px;
+  font-size: 1.08rem;
+}
+
+.popup-text ul {
+  padding-left: 22px;
+  color: #475569;
+  margin-top: 10px;
+}
+
+.popup-text li {
+  margin-bottom: 10px;
+}
+
+.download-button {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  background: #2563eb;
+  color: white;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 850px;
+  margin-top: 30px;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: #020617;
+  color: #cbd5e1;
+  margin-top: 80px;
+}
+
+footer a {
+  color: #60a5fa;
+}
+
+@media (max-width: 1100px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-image-box img {
+    height: 580px;
+  }
+}
+
+@media (max-width: 700px) {
+  header h1 {
+    font-size: 2.5rem;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  .project-image,
+  .placeholder-box {
+    height: 240px;
+  }
+
+  .project-content {
+    padding: 24px;
+  }
+
+  .project-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .popup-header h2 {
+    font-size: 2rem;
+  }
+
+  .popup-body {
+    padding: 20px;
+  }
+
+  .popup-image-box img {
+    height: 420px;
+  }
+
+  .pdf-frame {
+    height: 500px;
+  }
+}
+
+
+/* ESP32 web server project */
+.webserver-cover { flex-direction: column; gap: 12px; color: #475569; }
+.webserver-cover .chip-icon { flex-direction: column; gap: 6px; background: white; }
+.webserver-cover .chip-icon svg { width: 48px; height: 48px; color: #2563eb; }
+.webserver-cover > strong { letter-spacing: .12em; font-size: .85rem; }
+.code-panel { margin-top: 28px; border: 1px solid #dbeafe; border-radius: 22px; overflow: hidden; background: #0f172a; }
+.code-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 22px; color: #e2e8f0; background: #1e293b; }
+.code-toolbar button { background: #2563eb; color: white; font: inherit; font-weight: bold; padding: 8px 14px; border: 0; border-radius: 8px; cursor: pointer; }
+.code-panel pre { padding: 24px; overflow: auto; max-height: 650px; color: #e2e8f0; tab-size: 4; }
+.code-panel code, .code-panel code span { font-family: Consolas, Monaco, monospace; font-size: .94rem; line-height: 1.65; }
+.code-panel .code-comment { color: #86efac; }
+.webserver-note { font-size: .95rem !important; }
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>
+    DIY Projects with ESP32
+  </h1>
+
+  <p>
+    A collection of personal DIY electronics and embedded systems
+    projects using ESP32, ESP32-CAM and MicroPython.
+  </p>
+
+  <a class="back-button"
+     href="../index.html">
+     ← Back to Portfolio
+  </a>
+
+</header>
+
+<main>
+
+  <div class="project-grid">
+
+    <!-- ================================= -->
+    <!-- ===== ESP32 MOTOR PROJECT ======= -->
+    <!-- ================================= -->
+
+    <div class="project-card"
+         onclick="openMotorPopup()">
+
+      <div class="project-image">
+
+        <div class="featured-badge">
+          FEATURED
+        </div>
+
+        <img src="Motor Ansteuerung/schaltung.png"
+             alt="ESP32 Motor Control Circuit">
+
+      </div>
+
+      <div class="project-content">
+
+        <h2>
+          ESP32 Motor Control with PWM
+        </h2>
+
+        <p>
+          In this DIY project I experimented with controlling
+          a DC motor directly using an ESP32 and a simple
+          NPN transistor 8050 without using a relay module.
+        </p>
+
+        <p>
+          Click this card to open the full project view.
+        </p>
+
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">PWM</span>
+          <span class="tag">Motor Control</span>
+          <span class="tag">Electronics</span>
+          <span class="tag">MicroPython</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================================= -->
+    <!-- ===== ESP32 I2C PROJECT ========= -->
+    <!-- ================================= -->
+
+    <div class="project-card"
+         onclick="openI2cPopup()">
+
+      <div class="project-image">
+
+        <img src="I2c/i2c.png"
+             alt="ESP32 I2C Communication Diagram">
+
+      </div>
+
+      <div class="project-content">
+
+        <h2>
+          ESP32 I²C Communication
+        </h2>
+
+        <p>
+          Built an I²C communication setup using three ESP32 boards.
+          Two ESP32 devices were programmed as slaves in C++ using
+          the Arduino IDE, while one ESP32 worked as master and was
+          programmed in Python using Thonny.
+        </p>
+
+        <p>
+          Click this card to view the full project and PDF documentation.
+        </p>
+
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">I²C</span>
+          <span class="tag">C++</span>
+          <span class="tag">Arduino IDE</span>
+          <span class="tag">Python</span>
+          <span class="tag">Thonny</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===== PROJECT 3: ESP32 WEB SERVER ===== -->
+    <div class="project-card" onclick="openWebServerPopup()" role="button" tabindex="0"
+         onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openWebServerPopup(); }">
+      <div class="placeholder-box webserver-cover">
+        <div class="chip-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 17 Q24 1 43 17 M12 24 Q24 13 36 24 M19 31 Q24 26 29 31"/>
+            <circle cx="24" cy="38" r="2" fill="currentColor"/>
+          </svg>
+          ESP32
+        </div>
+        <strong>WEB SERVER</strong>
+      </div>
+      <div class="project-content">
+        <h2>Project 3: ESP32 Web Server with HTTP Basic Authentication</h2>
+        <p>Implementation of an ESP32-based web server using MicroPython, allowing users to access a locally hosted HTML page through a web browser after successful username and password authentication.</p>
+        <p>Click this card to view the project functionality and commented source code.</p>
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">MicroPython</span>
+          <span class="tag">Wi-Fi</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">HTTP</span>
+          <span class="tag">HTML &amp; CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================= -->
+    <!-- ===== PLACEHOLDER PROJECT 4 ===== -->
+    <!-- ================================= -->
+
+    <div class="project-card">
+
+      <div class="placeholder-box">
+
+        <div class="chip-icon">
+          ESP32
+        </div>
+
+      </div>
+
+      <div class="project-content">
+
+        <h2>
+          DIY Project 4
+        </h2>
+
+        <p>
+          Additional ESP32 DIY project documentation
+          and technical details will be uploaded soon.
+        </p>
+
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">DIY</span>
+          <span class="tag">MicroPython</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ================================= -->
+<!-- ========= MOTOR POPUP ========== -->
+<!-- ================================= -->
+
+<div class="card-popup"
+     id="motorPopup">
+
+  <div class="popup-content">
+
+    <div class="popup-header">
+
+      <button class="close-popup"
+              onclick="closeMotorPopup()">
+        &times;
+      </button>
+
+      <h2>
+        ESP32 Motor Control with PWM
+      </h2>
+
+      <p>
+        Full project view with circuit,
+        code and project explanation.
+      </p>
+
+    </div>
+
+    <div class="popup-body">
+
+      <div class="popup-grid">
+
+        <div class="popup-image-box">
+
+          <img src="Motor Ansteuerung/schaltung.png"
+               alt="ESP32 motor circuit">
+
+          <h3>
+            Circuit Design
+          </h3>
+
+          <p>
+            The circuit uses an ESP32,
+            an NPN transistor 8050,
+            a resistor,
+            a DC motor
+            and a flyback diode.
+          </p>
+
+        </div>
+
+        <div class="popup-image-box">
+
+          <img src="Motor Ansteuerung/Motor Code.PNG"
+               alt="MicroPython motor code">
+
+          <h3>
+            MicroPython Code
+          </h3>
+
+          <p>
+            The ESP32 sends a PWM signal
+            to control the motor speed.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="popup-text">
+
+        <h3>
+          Project Description
+        </h3>
+
+        <p>
+          In this DIY project I wanted to test
+          if I could control a DC motor directly
+          with a simple NPN transistor instead
+          of using a relay module.
+        </p>
+
+        <p>
+          I got the idea from a tutorial where
+          a similar circuit was used.
+          In that tutorial the NPN transistor
+          controlled a relay and the relay
+          controlled the motor.
+        </p>
+
+        <p>
+          I thought that the same switching
+          principle could maybe also be used
+          to control the motor directly
+          through the transistor itself.
+        </p>
+
+        <p>
+          For the experiment I used:
+        </p>
+
+        <ul>
+          <li>ESP32</li>
+          <li>NPN transistor 8050</li>
+          <li>DC motor</li>
+          <li>Flyback diode</li>
+          <li>PWM signal</li>
+        </ul>
+
+        <h3>
+          Summary
+        </h3>
+
+        <p>
+          This project helped me understand
+          how a transistor can be used as
+          an electronic switch in a real circuit.
+        </p>
+
+        <p>
+          I also learned how PWM can be used
+          to control motor speed and why a
+          flyback diode is important when
+          working with motors and inductive loads.
+        </p>
+
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">PWM</span>
+          <span class="tag">NPN Transistor</span>
+          <span class="tag">Motor Control</span>
+          <span class="tag">MicroPython</span>
+        </div>
+
+        <a href="Motor Ansteuerung/motor_control.py"
+           download
+           class="download-button">
+           ↓ Download MicroPython Code
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- =========== I2C POPUP =========== -->
+<!-- ================================= -->
+
+<div class="card-popup"
+     id="i2cPopup">
+
+  <div class="popup-content">
+
+    <div class="popup-header">
+
+      <button class="close-popup"
+              onclick="closeI2cPopup()">
+        &times;
+      </button>
+
+      <h2>
+        ESP32 I²C Communication
+      </h2>
+
+      <p>
+        I²C communication between one ESP32 master
+        and two ESP32 slave devices.
+      </p>
+
+    </div>
+
+    <div class="popup-body">
+
+      <img src="I2c/i2c.png"
+           alt="ESP32 I2C Communication Diagram"
+           class="i2c-popup-image">
+
+      <div class="popup-text">
+
+        <h3>
+          Project Description
+        </h3>
+
+        <p>
+          In this DIY project, three ESP32 boards were connected using the I²C bus.
+          One ESP32 was used as the master and two ESP32 boards were used as slaves.
+        </p>
+
+        <p>
+          The two slave boards were configured with the addresses 0x08 and 0x09.
+          They were programmed in C++ using the Arduino IDE and the Wire library.
+        </p>
+
+        <p>
+          The master ESP32 was programmed in Python using Thonny and MicroPython.
+          The master used the machine.I2C library with GPIO21 as SDA and GPIO22 as SCL.
+        </p>
+
+        <p>
+          The SDA line, SCL line and GND line were connected between all three ESP32 boards.
+          After scanning the I²C bus, the master successfully detected both slave addresses.
+        </p>
+
+        <h3>
+          Summary
+        </h3>
+
+        <p>
+          This project helped me understand the basic structure of I²C communication
+          with one master and multiple slaves. It also helped me practice combining
+          C++ on the slave devices with Python on the master device.
+        </p>
+
+        <ul>
+          <li>ESP32 master programmed with Python in Thonny</li>
+          <li>ESP32 slaves programmed with C++ in Arduino IDE</li>
+          <li>I²C communication with SDA, SCL and GND</li>
+          <li>Slave address 0x08</li>
+          <li>Slave address 0x09</li>
+          <li>GPIO21 used as SDA</li>
+          <li>GPIO22 used as SCL</li>
+        </ul>
+
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">I²C</span>
+          <span class="tag">Arduino IDE</span>
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">Thonny</span>
+          <span class="tag">MicroPython</span>
+        </div>
+
+        <a href="I2c/I2C esp32.pdf"
+           target="_blank"
+           class="download-button">
+           Show PDF
+        </a>
+
+      </div>
+
+      <iframe src="I2c/I2C esp32.pdf"
+              class="pdf-frame">
+      </iframe>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ===== ESP32 WEB SERVER POPUP ===== -->
+<div class="card-popup" id="webServerPopup">
+  <div class="popup-content">
+    <div class="popup-header">
+      <button class="close-popup" onclick="closeWebServerPopup()" aria-label="Close project">&times;</button>
+      <h2>Project 3: ESP32 Web Server with HTTP Basic Authentication</h2>
+      <p>Locally hosted HTML page with username and password authentication.</p>
+    </div>
+    <div class="popup-body">
+      <div class="popup-text">
+        <h3>Project Description</h3>
+        <p>The ESP32 connects to a local Wi-Fi network in station mode and displays its assigned IP address in the console. The program creates a TCP socket on port 80, allowing a browser on the local network to access the web server.</p>
+        <h3>Code Functionality</h3>
+        <ul>
+          <li><strong>Wi-Fi connection:</strong> Connects to the configured network with a 10-second timeout.</li>
+          <li><strong>TCP socket:</strong> Listens for incoming client connections on port 80.</li>
+          <li><strong>HTTP request:</strong> Receives up to 1024 bytes and extracts the Authorization header.</li>
+          <li><strong>Authentication:</strong> Compares the supplied credentials with the expected Base64-encoded username and password. Missing or incorrect credentials result in HTTP 401 Unauthorized.</li>
+          <li><strong>Web page:</strong> Returns HTTP 200 OK and the HTML/CSS page when authentication succeeds.</li>
+          <li><strong>Continuous operation:</strong> Closes each client connection and waits for the next request.</li>
+        </ul>
+        <p class="webserver-note"><strong>Note:</strong> This is a local-network demonstration. HTTP Basic Authentication uses Base64 encoding, not encryption. HTTPS is not implemented.</p>
+        <div class="tags">
+          <span class="tag">ESP32</span><span class="tag">MicroPython</span><span class="tag">Socket Programming</span><span class="tag">HTTP Basic Authentication</span>
+        </div>
+      </div>
+      <section class="code-panel" aria-label="Commented MicroPython source code">
+        <div class="code-toolbar">
+          <strong>MicroPython Source Code — esp32_web_server.py</strong>
+          <button type="button" onclick="downloadWebServerCode()">↓ Download Code</button>
+        </div>
+        <pre><code id="webServerCode">import network
+import socket
+import time
+import ubinascii
+
+<span class="code-comment"># Wi-Fi credentials (replace with your own values).</span>
+ssid = &#x27;YOUR_WIFI_SSID&#x27;
+password = &#x27;YOUR_WIFI_PASSWORD&#x27;
+
+<span class="code-comment"># Activate the station interface and connect to the Wi-Fi network.</span>
+def connect_wifi(ssid, password):
+    station = network.WLAN(network.STA_IF)
+    station.active(True)
+    station.connect(ssid, password)
+
+<span class="code-comment">    # Wait for a connection for a maximum of 10 seconds.</span>
+    timeout = 10  # seconds
+    start = time.time()
+    while not station.isconnected() and (time.time() - start) &lt; timeout:
+        print(&#x27;Connecting to Wi-Fi...&#x27;)
+        time.sleep(1)
+
+<span class="code-comment">    # Report an error if the connection could not be established.</span>
+    if not station.isconnected():
+        raise Exception(&#x27;Failed to connect to Wi-Fi&#x27;)
+    return station
+
+<span class="code-comment"># Connect to Wi-Fi and display the assigned IP address.</span>
+try:
+    station = connect_wifi(ssid, password)
+    print(&#x27;Connection successful&#x27;)
+    ip_address = station.ifconfig()[0]
+    print(&#x27;IP address:&#x27;, ip_address)
+except Exception as e:
+    print(e)
+    while True:
+        pass  # Stop further execution after a connection failure.
+
+<span class="code-comment"># Compare the received HTTP Basic Authentication header with</span>
+<span class="code-comment"># the expected Base64-encoded username and password.</span>
+<span class="code-comment"># Base64 is encoding, not encryption.</span>
+def check_auth(auth_header):
+    username = &#x27;YOUR_HTTP_USERNAME&#x27;
+    password = &#x27;YOUR_HTTP_PASSWORD&#x27;
+    expected_auth = &#x27;Basic &#x27; + ubinascii.b2a_base64(
+        &#x27;{}:{}&#x27;.format(username, password).encode()
+    ).decode().strip()
+    return auth_header == expected_auth
+
+<span class="code-comment"># Define the HTML page and its CSS styling.</span>
+def web_page():
+    html = &quot;&quot;&quot;
+    &lt;!DOCTYPE html&gt;
+    &lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;ESP32 Web Server&lt;/title&gt;
+        &lt;style&gt;
+            body {
+                font-family: Arial, sans-serif;
+                text-align: center;
+                margin: 0;
+                padding: 0;
+                background-color: #f0f0f0;
+            }
+            h1 {
+                color: #333;
+            }
+            .container {
+                width: 80%;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                border-radius: 10px;
+                margin-top: 50px;
+            }
+            footer {
+                margin-top: 20px;
+                color: #888;
+            }
+        &lt;/style&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;div class=&quot;container&quot;&gt;
+            &lt;h1&gt;Hello, world!&lt;/h1&gt;
+            &lt;p&gt;Welcome to the ESP32 web server&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;footer&gt;&amp;copy; 2024 Your Company&lt;/footer&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;
+    &quot;&quot;&quot;
+    return html
+
+<span class="code-comment"># Create a TCP socket on port 80 (HTTP).</span>
+<span class="code-comment"># 0.0.0.0 means listen on all local IPv4 interfaces.</span>
+addr = socket.getaddrinfo(&#x27;0.0.0.0&#x27;, 80)[0][-1]
+s = socket.socket()
+s.bind(addr)
+s.listen(1)
+print(&#x27;Listening on&#x27;, addr)
+
+<span class="code-comment"># Wait for incoming client connections continuously.</span>
+while True:
+    cl, addr = s.accept()
+    print(&#x27;Client connected from&#x27;, addr)
+
+<span class="code-comment">    # Receive up to 1024 bytes of the HTTP request.</span>
+    request = cl.recv(1024)
+    request_str = request.decode(&#x27;utf-8&#x27;)
+
+<span class="code-comment">    # Extract the Authorization header from the request.</span>
+    auth_header = &#x27;&#x27;
+    for line in request_str.split(&#x27;\r\n&#x27;):
+        if line.startswith(&#x27;Authorization: &#x27;):
+            auth_header = line[len(&#x27;Authorization: &#x27;):]
+
+<span class="code-comment">    # If authentication fails, respond with HTTP 401 and ask</span>
+<span class="code-comment">    # the browser to display its login dialog.</span>
+    if not check_auth(auth_header):
+        cl.send(&#x27;HTTP/1.1 401 Unauthorized\r\n&#x27;
+                &#x27;WWW-Authenticate: Basic realm=&quot;ESP32&quot;\r\n\r\n&#x27;)
+        cl.close()
+        continue
+
+<span class="code-comment">    # If authentication succeeds, return HTTP 200 and the HTML page.</span>
+    response = web_page()
+    cl.send(&#x27;HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n&#x27;)
+    cl.send(response)
+
+<span class="code-comment">    # Close this client connection and wait for the next request.</span>
+    cl.close()
+</code></pre>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer>
+
+  <p>
+    © 2026
+    <a href="../index.html">Achraf Abdi</a>.
+    All rights reserved.
+  </p>
+
+</footer>
+
+<script>
+
+const motorPopup =
+      document.getElementById("motorPopup");
+
+const i2cPopup =
+      document.getElementById("i2cPopup");
+
+function openMotorPopup() {
+  motorPopup.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMotorPopup() {
+  motorPopup.classList.remove("open");
+  document.body.style.overflow = "auto";
+}
+
+function openI2cPopup() {
+  i2cPopup.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeI2cPopup() {
+  i2cPopup.classList.remove("open");
+  document.body.style.overflow = "auto";
+}
+
+motorPopup.addEventListener("click", (event) => {
+  if (event.target === motorPopup) {
+    closeMotorPopup();
+  }
+});
+
+i2cPopup.addEventListener("click", (event) => {
+  if (event.target === i2cPopup) {
+    closeI2cPopup();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMotorPopup();
+    closeI2cPopup();
+  }
+});
+
+
+const webServerPopup = document.getElementById("webServerPopup");
+function openWebServerPopup() {
+  webServerPopup.classList.add("open");
+  document.body.style.overflow = "hidden";
+  webServerPopup.scrollTop = 0;
+}
+function closeWebServerPopup() {
+  if (webServerPopup.classList.contains("open")) {
+    webServerPopup.classList.remove("open");
+    document.body.style.overflow = "auto";
+  }
+}
+webServerPopup.addEventListener("click", (event) => {
+  if (event.target === webServerPopup) closeWebServerPopup();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeWebServerPopup();
+});
+function downloadWebServerCode() {
+  const code = document.getElementById("webServerCode").textContent;
+  const url = URL.createObjectURL(new Blob([code], {type: "text/plain;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "esp32_web_server.py";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+</script>
+
+</body>
+</html>
